@@ -1,0 +1,31 @@
+/**
+ * @copyright 2025 Kyle Andre Lim
+ * @license Apache-2.0
+ */
+
+/**
+ * Node modules
+ */
+import dotenv from 'dotenv';
+
+import type ms from 'ms';
+
+dotenv.config();
+
+const config = {
+  PORT: process.env.PORT || 3000,
+  NODE_ENV: process.env.NODE_ENV || 'development',
+  WHITELIST_ORIGINS: ['https://docs.blog-api.codewithsadee.com'],
+  DATABASE_URL: process.env.DATABASE_URL,
+  LOG_LEVEL: process.env.LOG_LEVEL,
+  JWT_ACCESS_SECRET: process.env.JWT_ACCESS_SECRET!,
+  JWT_REFRESH_SECRET: process.env.JWT_REFRESH_SECRET!,
+  ACCESS_TOKEN_EXPIRY: process.env.ACCESS_TOKEN_EXPIRY as ms.StringValue,
+  REFRESH_TOKEN_EXPIRY: process.env.REFRESH_TOKEN_EXPIRY as ms.StringValue,
+  WHITELIST_ADMINS_MAIL: [
+    'kylemastercoder14@gmail.com',
+    'kyleandrelim17@gmail.com',
+  ],
+};
+
+export default config;
